@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../libs/db/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Status {
+  pending
+  completed
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  email      String   @unique
+  password   String
+  created_at DateTime @db.Timestamptz(0)
+  updated_at DateTime @updatedAt @db.Timestamptz(0)
+  todos      Todo[]
+}
+
+model Todo {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  title      String
+  status     Status   @default(pending)
+  created_at DateTime @db.Timestamptz(0)
+  updated_at DateTime @updatedAt @db.Timestamptz(0)
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
