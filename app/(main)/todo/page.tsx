@@ -15,7 +15,6 @@ export default async function TodoList(
 ) {
   await simulateLoading(1);
   const { todoId } = await props.params;
-  console.log(todoId);
   return (
     <div className="flex flex-col gap-4">
       <main className="px-10 pt-8 pb-14">

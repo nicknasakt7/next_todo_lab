@@ -1,5 +1,5 @@
 import { simulateLoading } from '@/app/utils/simulation';
-import CreateTodo from '@/components/todo/create-todo';
+
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -8,9 +8,6 @@ export const metadata: Metadata = {
 
 export default async function CreateTodoPage() {
   await simulateLoading(1);
-  return (
-    <>
-      <CreateTodo />
-    </>
-  );
+
+  return <div className="bg-red-500">app</div>;
 }
